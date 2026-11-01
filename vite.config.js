@@ -5,6 +5,11 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: "/Portfolio/",
   plugins: [react()],
+  server: {
+    watch: {
+      ignored: ['**/dist/**', '**/.git/**'],
+    },
+  },
   build: {
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
