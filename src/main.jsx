@@ -1,16 +1,17 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import "./index.css";
-import App from "./App";
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import './styles.css';
 
-const rootElement = document.getElementById("root");
-const root = createRoot(rootElement);
+document.documentElement.classList.remove('no-js');
 
-root.render(
+const root = document.getElementById('root');
+const app = (
   <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />      
-    </BrowserRouter>
+    <App />
   </StrictMode>
 );
+
+// Production HTML is prerendered, so attach to it; the dev server starts empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);
